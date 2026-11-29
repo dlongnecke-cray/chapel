@@ -5627,7 +5627,8 @@ void makeBinaryLLVM(void) {
     //
 
     if (fBuiltinRuntime) {
-      // We are embedding a copy of the runtime, so link against 'libchpl.a'.
+      // We are embedding a copy of the runtime, so link against
+      // 'libchpl-static.a'.
       splitStringWhitespace(CHPL_TARGET_USE_STATIC_RUNTIME_LINK_ARGS,
                             clangLDArgs);
     } else {

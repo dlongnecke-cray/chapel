@@ -445,7 +445,7 @@ def main(argv):
             targets.sort(key=lambda x: os.stat(x)[stat.ST_MTIME], reverse=True)
 
         # Convert the targets into a list of paths in which each path is a list of
-        # components, excluding the final "libchpl.a"
+        # components, excluding the final "libchpl-static.a"
         paths = []
         for target in targets:
             relpath = os.path.relpath(target, base)
