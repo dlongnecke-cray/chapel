@@ -1004,7 +1004,9 @@ CHPL_LIB_PIC
              suitable for a shared library
        ===== ================================
 
-   If unset, ``CHPL_LIB_PIC`` defaults to ``none``
+   If unset, ``CHPL_LIB_PIC`` defaults to ``none``, except when compiling
+   with ``--no-builtin-runtime`` (see :ref:`Loading_Chapel_Programs_at_Runtime`), where it
+   defaults to ``pic``.
 
 .. _readme-chplenv.character_set:
 

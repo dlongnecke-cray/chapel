@@ -91,9 +91,14 @@ This flag causes a Chapel program to be linked against a shared library
 variant of the Chapel runtime rather than to statically link in a copy as has
 traditionally been done.
 
-In order to use ``--no-builtin-runtime``, you must make sure your Chapel
+In order to use ``--no-builtin-runtime``, you must make sure a Chapel
 configuration was built with ``CHPL_LIB_PIC=pic`` so that the runtime,
 executable, and library can be compiled with position-independent code.
+
+When compiling with ``--no-builtin-runtime``, ``CHPL_LIB_PIC`` defaults to
+``pic`` instead of ``none``. This is only a default: if ``CHPL_LIB_PIC`` is
+set by the environment, a ``chplconfig`` file, or ``--lib-pic``, then that
+value is used instead.
 
 Additionally, the library must be compiled with ``--library --dynamic``.
 
