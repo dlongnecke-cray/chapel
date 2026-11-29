@@ -2326,14 +2326,16 @@ static void checkNoBuiltinRuntime() {
   // Runtime is "builtin" to program, nothing to do.
   if (fBuiltinRuntime) return;
 
-  // Otherwise, we need "CHPL_LIB_PIC=pic".
+  // Otherwise, we need "CHPL_LIB_PIC=pic". This can be set either by the
+  // environment variable or by the '--lib-pic=pic' flag.
   bool isPic = !strcmp(CHPL_LIB_PIC, "pic");
   if (!isPic) {
     USR_FATAL("The '--no-builtin-runtime' flag requires position-independent "
-              "code. Rebuild Chapel with 'CHPL_LIB_PIC=pic'");
+              "code. Set 'CHPL_LIB_PIC=pic' or pass '--lib-pic=pic', and make "
+              "sure Chapel has been built with 'CHPL_LIB_PIC=pic'");
   }
 
-  // TODO: Make sure the dynamic library file actually exists?
+  // The shared runtime file itself is checked in 'checkRuntimeBuilt()'.
 }
 
 static void setMaxCIdentLen() {
@@ -2683,6 +2685,20 @@ static void checkRuntimeBuilt(void) {
       USR_PRINT("Expected runtime library in %s", runtime_dir.c_str());
     }
     USR_STOP();
+  }
+
+  // With '--no-builtin-runtime', make sure the shared runtime we will link
+  // against exists. It is only built alongside the static runtime when
+  // Chapel is built with 'CHPL_LIB_PIC=pic'.
+  if (!fBuiltinRuntime) {
+    auto it = envMap.find("CHPL_TARGET_SHARED_RUNTIME_LIB_PATH");
+    const char* path = it != envMap.end() ? it->second : nullptr;
+    if (path == nullptr || !chpl::pathExists(path)) {
+      USR_FATAL("The '--no-builtin-runtime' flag requires a shared Chapel "
+                "runtime, but it was not found at '%s'. Build Chapel with "
+                "'CHPL_LIB_PIC=pic' for the current configuration",
+                path ? path : "");
+    }
   }
 
   std::string launcher_dir(CHPL_RUNTIME_LIB);
