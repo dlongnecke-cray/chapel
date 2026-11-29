@@ -1,1 +1,1 @@
-error: The '--no-builtin-runtime' flag requires position-independent code. Set 'CHPL_LIB_PIC=pic' or pass '--lib-pic=pic', and make sure Chapel has been built with 'CHPL_LIB_PIC=pic'
+error: '--no-builtin-runtime' requires 'CHPL_LIB_PIC=pic', but it is set to 'none'

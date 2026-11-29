@@ -2212,6 +2212,15 @@ static void setupChplGlobals(const char* argv0) {
   }
   setupChplLLVM();
 
+  // '--no-builtin-runtime' needs position-independent code, so make 'pic'
+  // the default for 'CHPL_LIB_PIC'. This is only a default: it does not
+  // override 'CHPL_LIB_PIC' set by the environment, a chplconfig file, or
+  // the '--lib-pic' flag. Set it in the process environment (not envMap)
+  // so that every printchplenv invocation sees it.
+  if (!fBuiltinRuntime) {
+    setenv("CHPLENV_LIB_PIC_DEFAULT", "pic", 1);
+  }
+
   // Populate envMap from printchplenv, never overwriting existing elements
   populateEnvMap();
 
@@ -2326,13 +2335,13 @@ static void checkNoBuiltinRuntime() {
   // Runtime is "builtin" to program, nothing to do.
   if (fBuiltinRuntime) return;
 
-  // Otherwise, we need "CHPL_LIB_PIC=pic". This can be set either by the
-  // environment variable or by the '--lib-pic=pic' flag.
+  // Otherwise, we need "CHPL_LIB_PIC=pic". This flag makes 'pic' the
+  // default (see 'setupChplGlobals()'), so if it is not 'pic' then the user
+  // must have explicitly set it to something else.
   bool isPic = !strcmp(CHPL_LIB_PIC, "pic");
   if (!isPic) {
-    USR_FATAL("The '--no-builtin-runtime' flag requires position-independent "
-              "code. Set 'CHPL_LIB_PIC=pic' or pass '--lib-pic=pic', and make "
-              "sure Chapel has been built with 'CHPL_LIB_PIC=pic'");
+    USR_FATAL("'--no-builtin-runtime' requires 'CHPL_LIB_PIC=pic', but it is "
+              "set to '%s'", CHPL_LIB_PIC);
   }
 
   // The shared runtime file itself is checked in 'checkRuntimeBuilt()'.
@@ -2680,6 +2689,10 @@ static void checkRuntimeBuilt(void) {
       mysystem(buf.c_str(), "running printchplenv to diagnose missing runtime", true);
 
       USR_PRINT("Run $CHPL_HOME/util/chplenv/printchplbuilds.py for more information on available runtimes.");
+      if (!fBuiltinRuntime) {
+        USR_PRINT("'--no-builtin-runtime' implies 'CHPL_LIB_PIC=pic' unless "
+                  "'CHPL_LIB_PIC' is set otherwise");
+      }
     }
     if (developer) {
       USR_PRINT("Expected runtime library in %s", runtime_dir.c_str());

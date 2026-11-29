@@ -1,1 +1,1 @@
---no-builtin-runtime
+--no-builtin-runtime --lib-pic=none
