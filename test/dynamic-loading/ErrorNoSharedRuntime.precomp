@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+# Create an empty runtime directory for the current configuration. The
+# compiler only checks that this directory exists before checking for the
+# shared runtime inside of it, so it does not need any contents.
+chpl=$3
+chpl_home=$($chpl --print-chpl-home)
+
+# Keep 'CHPL_LIB_PIC' in sync with 'ErrorNoSharedRuntime.compopts'.
+subdir=$(CHPL_LIB_PIC=pic "$chpl_home/util/printchplenv" --all --internal \
+         --simple | sed -n 's/^ *CHPL_RUNTIME_SUBDIR=//p')
+if [ -z "$subdir" ]; then
+  echo "Could not determine 'CHPL_RUNTIME_SUBDIR'"
+  exit 1
+fi
+
+rm -rf fakeRuntimeLib
+mkdir -p "fakeRuntimeLib/$subdir"

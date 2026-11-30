@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+# The path to the missing shared runtime depends on the configuration.
+outfile=$2
+sed "s:not found at '[^']*':not found at '<shared runtime>':" $outfile > $outfile.tmp
+mv $outfile.tmp $outfile

@@ -1,0 +1,1 @@
+error: The '--no-builtin-runtime' flag requires a shared Chapel runtime, but it was not found at '<shared runtime>'. Build Chapel with 'CHPL_LIB_PIC=pic' for the current configuration

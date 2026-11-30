@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# Point the compiler at an empty fake runtime directory (created by the
+# '.precomp') so that the shared runtime appears to be missing, without
+# touching the real one in '$CHPL_HOME/lib'. All three of these variables
+# must be set for the compiler to use them instead of deriving them from
+# '$CHPL_HOME'.
+echo "CHPL_RUNTIME_LIB=fakeRuntimeLib"
+echo "CHPL_RUNTIME_INCL=$CHPL_HOME/runtime/include"
+echo "CHPL_THIRD_PARTY=$CHPL_HOME/third-party"
