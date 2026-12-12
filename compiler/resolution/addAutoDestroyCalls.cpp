@@ -568,7 +568,8 @@ static void walkBlockWithScope(AutoDestroyScope& scope,
     // with a GotoStmt or when we run out of next statements.
     //
     GotoStmt* gotoStmt = toGotoStmt(stmt);
-    if (gotoStmt != NULL || stmt->next == NULL) {
+    const bool atEndOfBlock = (stmt->next == NULL);
+    if (gotoStmt != NULL || atEndOfBlock) {
 
       // Don't visit any later code in this block
       // (don't add variable definitions, etc, above).
@@ -599,6 +600,10 @@ static void walkBlockWithScope(AutoDestroyScope& scope,
         }
       }
     }
+
+    // Do not walk the cleanup code that was just inserted after 'stmt', as
+    // it may contain copies of defer bodies that were already walked.
+    if (atEndOfBlock) break;
   }
 }
 
