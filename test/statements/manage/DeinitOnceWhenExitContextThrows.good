@@ -1,0 +1,18 @@
+T0
+deinit 0
+thrown in manage
+T1
+in manage
+deinit 1
+thrown in exitContext
+T2
+deinit 3
+deinit 2
+thrown in manage
+T3
+deinit 5
+thrown in manage
+deinit 4
+T4
+deinit 6
+thrown in manage

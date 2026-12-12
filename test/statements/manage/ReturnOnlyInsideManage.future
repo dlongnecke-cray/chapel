@@ -1,0 +1,2 @@
+bug: a function whose only 'return' is inside of a 'manage' statement fails to compile
+#29832

@@ -1,0 +1,2 @@
+bug: the source of a copy elided in a 'try' is deinitialized again when the 'try' propagates an error
+#29832

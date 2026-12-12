@@ -1,0 +1,2 @@
+bug: a variable returned from inside of a 'manage' statement is never deinitialized when 'exitContext' throws
+#29832

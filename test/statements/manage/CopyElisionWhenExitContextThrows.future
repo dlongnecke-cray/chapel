@@ -1,0 +1,2 @@
+bug: the source of a copy elided in a 'manage' statement is deinitialized again when 'exitContext' throws
+#29832

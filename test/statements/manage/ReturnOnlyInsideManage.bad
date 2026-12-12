@@ -1,0 +1,2 @@
+ReturnOnlyInsideManage.chpl:10: In function 'test':
+ReturnOnlyInsideManage.chpl:10: error: control reaches end of function that returns a value
